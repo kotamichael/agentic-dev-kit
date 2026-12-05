@@ -1,0 +1,49 @@
+{
+  "_doc": "Project rules for .agent/hooks/guard.py. Universal checks (protected-branch and force pushes, PR merge/approve, package publish, infra apply, secret files and secret-manager reads, guard self-edits) are built into guard.py. Add this stack's production and secret surfaces here at bootstrap, then run: python3 .agent/hooks/test_guard.py. Patterns are case-insensitive regexes matched against each simple command after wrappers (sudo, env, npx, uv run, ...) are stripped. Only a human edits this file.",
+
+  "protected_branches": ["main", "master"],
+
+  "prod_markers": ["prod", "production", "live"],
+
+  "prod_sensitive_tools": [
+    "kubectl", "helm", "k9s", "aws", "gcloud", "az", "doctl", "terraform", "tofu", "pulumi",
+    "psql", "mysql", "mongosh", "redis-cli", "sqlcmd", "bq", "snowsql",
+    "vercel", "netlify", "fly", "flyctl", "heroku", "railway", "render", "firebase", "supabase",
+    "wrangler", "eas", "fastlane", "grpcurl", "curl", "http", "ssh", "scp", "rsync"
+  ],
+
+  "never": [
+    { "pattern": "^(vercel|netlify)( deploy)?\\b.*--prod", "why": "deploys to production" },
+    { "pattern": "^(fly|flyctl) (deploy|scale|secrets set|machine (destroy|stop))\\b", "why": "changes a deployed app" },
+    { "pattern": "^firebase deploy\\b", "why": "deploys" },
+    { "pattern": "^heroku (releases:rollback|ps:scale|config:set|config:unset|pg:reset)\\b", "why": "changes a deployed app" },
+    { "pattern": "^railway (up|deploy)\\b", "why": "deploys" },
+    { "pattern": "^wrangler (deploy|publish|secret put)\\b", "why": "deploys or sets a secret" },
+    { "pattern": "^eas (submit|update)\\b", "why": "ships a mobile build" },
+    { "pattern": "^fastlane .*\\b(deliver|supply|pilot|upload_to_|release)\\b", "why": "uploads to an app store" },
+    { "pattern": "^kubectl .*\\b(apply|create|delete|edit|patch|replace|scale|rollout (restart|undo)|drain|cordon|taint|label|annotate|exec|cp)\\b.*--context[ =]\\S*(prod|production)", "why": "changes a production cluster" },
+    { "pattern": "^helm (install|upgrade|uninstall|rollback|delete)\\b", "why": "changes a cluster release" },
+    { "pattern": "^(npm|pnpm|yarn|bun) run \\S*(deploy|release|publish)\\S*", "why": "runs a deploy/release script" },
+    { "pattern": "^make \\S*(deploy|release|publish)\\S*", "why": "runs a deploy/release target" },
+    { "pattern": "^(curl|http|wget)\\b.*hooks\\.(slack|office)\\.com", "why": "posts to a chat webhook as a human" },
+    { "pattern": "^(curl|http)\\b.*(-X|--request)\\s*(POST|PUT|PATCH|DELETE)\\b.*(prod|production)", "why": "writes to a production endpoint" }
+  ],
+
+  "human": [
+    { "pattern": "^(psql|mysql|mongosh|redis-cli|sqlcmd)\\b.*(prod|production)", "why": "queries a production database" },
+    { "pattern": "^(ssh|scp|rsync)\\b.*(prod|production)", "why": "reaches a production host" },
+    { "pattern": "^kubectl (logs|exec|port-forward|cp)\\b.*(prod|production)", "why": "reads production pods" }
+  ],
+
+  "secret_paths": [],
+
+  "mcp": {
+    "allow": ["(^|_)create_pull_request$", "(^|_)update_pull_request$"],
+    "never": [
+      "(^|_)(create|update|delete|merge|approve|deploy|publish|send|post|write|execute|exec|apply|push|upsert|remove|destroy)(_|$)"
+    ],
+    "human": []
+  },
+
+  "protect_paths": [".agent/hooks/", ".claude/settings.json", ".cursor/hooks.json"]
+}

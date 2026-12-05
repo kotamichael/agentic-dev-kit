@@ -1,0 +1,8 @@
+# Changelog
+
+Bump `VERSION` with every change that lands in `kit/`. Projects pick changes up with `install.py --upgrade`.
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0 | 2026-12-05 | **Specialist lanes.** Projects register extra lanes in `kit.json` → `lanes`, each with a position (`after`, optional `verify_after`), triggers (paths, labels, AC keywords), a gate (blocking or advisory) and sizes. `.agent/new_lane.py` adds, lists and retires lanes from `.agent/lane-template/`. `sync_rules.py` validates the registry and generates the always-on `lanes` rule with each size's chain. Architect.md § Lanes decides per ticket; Developer, Peer Review and QA enforce blocking sign-offs. New `docs/process/Lanes.md` and `docs/templates/spec-lane.md`, and BOOTSTRAP step 4b proposes lanes from the prompt and intake. Seven-lane catalog in `stack-research/lanes/` (UI/UX, security, privacy, financial correctness, performance and reliability, compliance, ML evals). MIT license |
+| 1.0.0 | 2026-12-05 | First release. Seven lanes (Product, Triage, Architect, Developer, Peer Review, QA, Scribe) as skills for Claude Code and rules for Cursor from one source. Always-on workflow, coaching and PR-description rules. Fail-closed guard (protected branches, force push, merge/approve, publish, infra apply, prod deploys, secrets, guard self-protection) with tests. Handoff check with an optional Stop hook. Run requests. Slicing, bug intake, epic intake, release and live-read process docs. Stack-research method plus ten project-type playbooks. Spec templates and project seeds (Constitution, Stack-Decision, Engineering-Standards, Learning-Profile). Installer with kit-owned and project-owned files and settings merge |

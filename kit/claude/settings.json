@@ -1,0 +1,62 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(.agent/hooks/**)",
+      "Write(.agent/hooks/**)",
+      "Edit(.claude/settings.json)",
+      "Write(.claude/settings.json)",
+      "Edit(.cursor/hooks.json)",
+      "Write(.cursor/hooks.json)",
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/credentials)",
+      "Read(~/.netrc)",
+      "Read(~/.npmrc)",
+      "Read(~/.pypirc)",
+      "Read(~/.docker/config.json)",
+      "Read(~/.config/gcloud/**)",
+      "Read(~/.config/gh/hosts.yml)",
+      "Read(~/.claude.json)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(npm publish*)",
+      "Bash(gh pr merge*)",
+      "Bash(terraform apply*)",
+      "Bash(terraform destroy*)"
+    ],
+    "allow": [
+      "Read(.env.example)",
+      "Bash(python3 .agent/hooks/handoff_check.py*)",
+      "Bash(python3 .agent/hooks/test_guard.py*)",
+      "Bash(python3 .agent/sync_rules.py*)",
+      "Bash(python3 .agent/new_lane.py*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Read|Edit|Write|MultiEdit|NotebookEdit|mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"$CLAUDE_PROJECT_DIR/.agent/hooks/guard.py\"",
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"$CLAUDE_PROJECT_DIR/.agent/hooks/handoff_check.py\" hook",
+            "timeout": 900
+          }
+        ]
+      }
+    ]
+  }
+}

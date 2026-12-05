@@ -1,0 +1,36 @@
+{
+  "_doc": "Per-project settings for the agentic dev kit. Written by scripts/install.py, tailored at bootstrap. Lanes, the handoff check and the sync script read it. Specialist lanes live in `lanes` \u2014 manage them with python3 .agent/new_lane.py (see docs/process/Lanes.md).",
+  "kit_version": "1.0.0",
+  "owner": "{{OWNER}}",
+  "project": "{{PROJECT}}",
+  "specs_home": "{{SPECS_HOME}}",
+  "tracker": {
+    "kind": "{{TRACKER}}",
+    "key_prefix": "",
+    "board": {
+      "in_progress": "In Progress",
+      "in_review": "In Review",
+      "ready_for_qa": "Ready for QA",
+      "done": "Done"
+    }
+  },
+  "branches": {
+    "integration": "main",
+    "production": "main",
+    "protected": [
+      "main"
+    ]
+  },
+  "lanes": [],
+  "teammate_approval": false,
+  "coaching": "light",
+  "project_types": [],
+  "checks": [],
+  "check_timeout_s": 900,
+  "handoff_on_stop": false,
+  "docs_only_globs": [
+    "*.md",
+    "docs/*",
+    "{{SPECS_HOME}}/*"
+  ]
+}

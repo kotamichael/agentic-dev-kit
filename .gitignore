@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.DS_Store
+# local-only list of terms that must never appear in the kit (see scripts/check_kit.py)
+.kit-private-terms
