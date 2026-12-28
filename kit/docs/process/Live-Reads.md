@@ -1,6 +1,6 @@
 ---
 type: process
-version: 1.0
+version: 1.1
 ---
 
 # Live reads and run requests
@@ -64,8 +64,11 @@ Where:      <tool · environment · context or connection · VPN?>
 Run:        <exact command or query, copy-paste ready>
 Safe:       <read-only verb · returns aggregates / IDs / status only · no secrets printed · bounded (LIMIT, --since)>
 Expect:     <output shape, e.g. "one row, integer n" or "version 1.4.2, 3/3 ready">
-Paste back: <exactly which values, e.g. "n, and the UTC time you ran it" — answers only, never raw output>
+Paste back: <the deciding value first, then the rest, e.g. "n, and the UTC time you ran it" — answers only, never raw output>
 ```
+
+Agents load the **`run-request` skill** (`/run-request` in Claude Code, `@run-request` in Cursor) to write one. It holds
+the drafting rules: deciding value first, absolute time ranges, an explicit target, one-line output.
 
 ### Flow
 
