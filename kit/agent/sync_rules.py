@@ -3,13 +3,13 @@
 
 Source of truth (edit these):
   .agent/rules/<name>.md          always-on rules (frontmatter: name, description, always_apply)
-  .agent/skills/<name>/SKILL.md   lanes, core and specialist (frontmatter: name, description)
+  .agent/skills/<name>/SKILL.md   lanes, core and specialist, plus task skills (frontmatter: name, description)
   .agent/kit.json → lanes         the specialist-lane registry (add with .agent/new_lane.py)
 
 Generated (never edit by hand; this script overwrites them):
   .agent/rules/lanes.md           the lane roster and chains for this project, from kit.json
-  .claude/skills/<name>/SKILL.md  Claude Code skills (/role-x)
-  .cursor/rules/<name>.mdc        Cursor rules (always-on rules + @role-x lanes)
+  .claude/skills/<name>/SKILL.md  Claude Code skills (/role-x, /run-request)
+  .cursor/rules/<name>.mdc        Cursor rules (always-on rules + @role-x lanes, @run-request)
 
 CLAUDE.md pulls the always-on rules in with @imports, so it needs no generation.
 
@@ -29,6 +29,7 @@ CORE = {
     "product": "Product", "triage": "Triage", "architect": "Architect", "developer": "Developer",
     "reviewer": "Peer Review", "qa": "QA", "scribe": "Scribe",
 }
+TASK_SKILLS = {"run-request"}  # kit skills that aren't lanes: loaded on demand inside any lane
 CHAINS = {
     "quick": ["architect", "developer", "reviewer", "qa"],
     "standard": ["product", "architect", "qa-matrix", "developer", "reviewer", "qa"],
@@ -77,7 +78,7 @@ def load_lanes():
             errors.append(f"lane `{lid}`: .agent/skills/{l['skill']}/SKILL.md not found")
     if len(ids) != len(set(ids)):
         errors.append("duplicate lane ids in kit.json → lanes")
-    registered = {l.get("skill") for l in lanes} | {f"role-{c}" for c in CORE}
+    registered = {l.get("skill") for l in lanes} | {f"role-{c}" for c in CORE} | TASK_SKILLS
     for p in (AGENT / "skills").glob("*/SKILL.md"):
         if p.parent.name not in registered:
             errors.append(f".agent/skills/{p.parent.name} is not a core lane and not registered in kit.json → lanes "

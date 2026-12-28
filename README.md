@@ -53,7 +53,7 @@ skeleton that passes its own checks, and ends by naming the first ticket and lan
 | `stack-research/project-types/` | Per-project-type playbooks: decision areas, test layers, walking skeleton, guard additions, candidate rules | No (read at bootstrap) |
 | `scripts/install.py` | Installs or upgrades the kit into a project (standard-library Python) | No |
 | `scripts/check_kit.py` | Lints this repo: placeholders, JSON, guard tests, optional private-term scan | No |
-| `kit/agent/` | Always-on rules, lane skills, guard, handoff check, rule sync → `.agent/` | Yes |
+| `kit/agent/` | Always-on rules, lane skills, the run-request skill, guard, handoff check, rule sync → `.agent/` | Yes |
 | `kit/docs/process/` | The full process: Workflow, Slicing, Bug-Intake, Epic-Intake, Coaching, Live-Reads, PR-Descriptions, Release, Stack-Research, Why | Yes (kit-owned) |
 | `kit/docs/templates/` | Spec templates for every lane, plus epic, bug, ADR, session, retro, glossary card, explainer, run requests | Yes (kit-owned) |
 | `kit/docs/project/` | Seeds: Constitution, Overview, Stack-Decision, Engineering-Standards, Learning-Profile, Decisions, … | Yes (project-owned) |
@@ -72,6 +72,7 @@ my-app/
 │   ├── kit.json              ← owner, tracker, branches, checks, coaching dial
 │   ├── rules/                ← workflow · coaching · pr-description (source) · lanes (generated roster)
 │   ├── skills/role-*/        ← the seven core lanes + any specialist lanes (source of truth)
+│   ├── skills/run-request/   ← task skill: hand a sensitive read to the human
 │   ├── new_lane.py, lane-template/ ← add / list / retire specialist lanes
 │   ├── hooks/                ← guard.py + guard.json + test_guard.py · handoff_check.py
 │   └── sync_rules.py         ← regenerates .claude/skills and .cursor/rules from the above

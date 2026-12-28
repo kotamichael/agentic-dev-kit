@@ -25,7 +25,7 @@ created: <date>
   ```
 - **Safe:** <read-only verb · returns aggregates / IDs / status only · no secrets printed · bounded (LIMIT, --since)>
 - **Expect:** <output shape, e.g. "one row, integer n">
-- **Paste back:** <exactly which values, e.g. "n, and the UTC time you ran it">
+- **Paste back:** <the deciding value first, with its possible answers, then the rest, e.g. "n, and the UTC time you ran it">
 - **Blocks:** <the sign-off or row that waits on this, or "nothing — informational">
 
 **Answer:** _(filled by {{OWNER}})_

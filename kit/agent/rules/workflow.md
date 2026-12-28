@@ -79,17 +79,9 @@ Constitution **MUST 5**. Tiers and the per-tool table: `docs/process/Live-Reads.
 
 **When in doubt, hand it over.** Stop that line of work, write a run request, and keep going on anything that doesn't depend on it. If the answer gates a sign-off, the claim is **BLOCKING** until answered. Batch what the next step needs into one message.
 
-```
-### <ticket>-RR<n> · <lane> · status: open
-Claim:      <the one thing the answer confirms or refutes>
-Where:      <tool · environment · account/context/connection>
-Run:        <exact command or query, copy-paste ready>
-Safe:       <read-only verb · aggregates / IDs / status only · no secrets printed · bounded>
-Expect:     <output shape, e.g. "one row, integer n">
-Paste back: <exactly which values — answers only, never raw output>
-```
+**Writing one: load the `run-request` skill** (`/run-request` in Claude Code, `@run-request` in Cursor) for the template, the `Specs/<ticket>/Run-Requests.md` block, waiting and reading the answer. Never write `status` or the answer fields once the request is open; they are {{OWNER}}'s.
 
-Append it to `Specs/<ticket>/Run-Requests.md` and name it in chat. {{OWNER}} answers in the file or in chat; record `Run by {{OWNER}} · <UTC> · <where> · <command> · → <answer>` in the lane spec. If you ran a hand-over read yourself, the result is not evidence: discard it. **Re-run rule:** a BLOCKING finding resting on an agent-run read alone gets an {{OWNER}} re-run before it gates sign-off or is posted anywhere (unless a failing test or `file:line` also supports it). The guard hook (`.agent/hooks/guard.py`) backs this up; it's a backstop, not the rule.
+Record the answer as `Run by {{OWNER}} · <UTC> · <where> · <command> · → <answer>` in the lane spec. If you ran a hand-over read yourself, the result is not evidence: discard it. **Re-run rule:** a BLOCKING finding resting on an agent-run read alone gets an {{OWNER}} re-run before it gates sign-off or is posted anywhere (unless a failing test or `file:line` also supports it). The guard hook (`.agent/hooks/guard.py`) backs this up; it's a backstop, not the rule.
 
 ## Checks before handoff (enforce)
 
